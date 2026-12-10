@@ -397,6 +397,6 @@ with tab3:
 
     st.divider()
 
-    st.subheader("Student Records (from SQLite Database)")
+    st.subheader("Student Records")
     st.write(f"Total records in database: {len(df)}")
     st.dataframe(df.sort_values("student_id", ascending=False), width="stretch")
