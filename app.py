@@ -161,7 +161,7 @@ with tab1:
     raw_df.info(buf=buffer)
     st.text(buffer.getvalue())
 
-    st.subheader("Missing Values (Before vs After Handling)")
+    st.subheader("Missing Values")
     miss_col1, miss_col2 = st.columns(2)
     with miss_col1:
         st.write("**Before Handling (Raw CSV)**")
