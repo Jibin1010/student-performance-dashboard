@@ -170,7 +170,7 @@ with tab1:
         st.write("**After Handling (Filled with Mode)**")
         st.dataframe(df.isnull().sum().reset_index(name="Missing Count").rename(columns={"index": "Column"}))
 
-    st.subheader("Exam Score Statistics (using NumPy)")
+    st.subheader("Exam Score Statistics")
     exam_scores = df["Exam_Score"].to_numpy()
     mean_score = np.mean(exam_scores)
     median_score = np.median(exam_scores)
