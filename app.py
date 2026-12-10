@@ -308,9 +308,6 @@ with tab3:
     # Create: Add a new student record
     with col_add:
         st.subheader("Add New Student")
-        if "added_id" in st.session_state:
-            st.success(f"Student added! Student ID: {st.session_state['added_id']}")
-            del st.session_state["added_id"]
 
         with st.form("add_student_form"):
             new_gender = st.selectbox("Gender", ["Male", "Female"])
@@ -350,6 +347,10 @@ with tab3:
                 conn.close()
                 st.session_state["added_id"] = new_id
                 st.rerun()
+
+        if "added_id" in st.session_state:
+            st.success(f"Student added! Student ID: {st.session_state['added_id']}")
+            del st.session_state["added_id"]
 
     # Update: Modify student details using student_id
     with col_update:
