@@ -1,24 +1,20 @@
 import pandas as pd
 import numpy as np
 
-# 1. Load the dataset 
 df = pd.read_csv("StudentPerformanceFactors - StudentPerformanceFactors.csv")
 
 print("First 10 Student Records")
 print(df.head(10))
 print()
 
-# 2. Display the dataset information
 print("Dataset Information")
 df.info()
 print()
 
-# 3. handle missing values 
 print("Missing Values Before Handling")
 print(df.isnull().sum())
 print()
 
-# Fill missing values 
 for col in df.columns:
     if df[col].isnull().sum() > 0:
         if df[col].dtype == "object" or df[col].dtype == "str":
@@ -46,7 +42,6 @@ print(f"Standard Deviation of Exam Score: {std_score:.2f}")
 print(f"Number of students scoring above 80: {above_80_count}")
 print()
 
-# 5. Create new columns
 
 df["Study_Efficiency"] = df["Exam_Score"] / df["Hours_Studied"]
 

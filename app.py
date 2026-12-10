@@ -47,7 +47,6 @@ def init_database():
     """)
     conn.commit()
 
-    # Insert CSV data into SQLite only if the table is empty
     cursor.execute("SELECT COUNT(*) FROM student")
     row_count = cursor.fetchone()[0]
 
@@ -116,17 +115,14 @@ def get_performance(score):
         return "Needs Improvement"
 
 
-# Initialize SQLite database and load live data
 init_database()
 df = load_data()
 
-# Create new columns: Study_Efficiency and Performance_Category
 df["Study_Efficiency"] = df["Exam_Score"] / df["Hours_Studied"]
 df["Performance_Category"] = df["Exam_Score"].apply(get_performance)
 
 st.title("Student Performance Analysis & Management System")
 
-# Sidebar filters (for Dashboard)
 st.sidebar.header("Filter Students (Dashboard)")
 
 gender_options = df["Gender"].dropna().unique().tolist()
@@ -154,7 +150,6 @@ tab1, tab2, tab3 = st.tabs([
     "3. Manage Students (SQLite)",
 ])
 
-# -------------------- MODULE 1: DATA ANALYSIS & NUMPY --------------------
 with tab1:
     raw_df = pd.read_csv(CSV_FILE)
 
@@ -194,7 +189,6 @@ with tab1:
         width="stretch",
     )
 
-# -------------------- MODULE 2: INTERACTIVE DASHBOARD --------------------
 with tab2:
     if filtered_df.empty:
         st.warning("No student records match the selected filters.")
@@ -286,7 +280,6 @@ with tab2:
             mime="text/csv",
         )
 
-# -------------------- MODULE 3: SQLITE CRUD & SEARCH --------------------
 with tab3:
     st.subheader("Search Student by ID")
     search_id = st.number_input("Enter Student ID", min_value=1, step=1, key="search_id")
@@ -305,7 +298,6 @@ with tab3:
 
     col_add, col_update, col_delete = st.columns(3)
 
-    # Create: Add a new student record
     with col_add:
         st.subheader("Add New Student")
 
@@ -352,7 +344,6 @@ with tab3:
             st.success(f"Student added! Student ID: {st.session_state['added_id']}")
             del st.session_state["added_id"]
 
-    # Update: Modify student details using student_id
     with col_update:
         st.subheader("Update Student")
         with st.form("update_student_form"):
@@ -385,7 +376,6 @@ with tab3:
                     st.success(f"Student ID {upd_id} updated successfully!")
                     st.rerun()
 
-    # Delete: Delete a student record using student_id
     with col_delete:
         st.subheader("Delete Student")
         with st.form("delete_student_form"):
@@ -407,7 +397,6 @@ with tab3:
 
     st.divider()
 
-    # Read: Display student records retrieved from SQLite
     st.subheader("Student Records (from SQLite Database)")
     st.write(f"Total records in database: {len(df)}")
     st.dataframe(df.sort_values("student_id", ascending=False), width="stretch")
